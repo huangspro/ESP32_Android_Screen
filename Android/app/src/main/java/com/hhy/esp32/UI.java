@@ -67,7 +67,11 @@ public class UI {
     private final FrameLayout root;
 
     private final Map<String, View> views = new HashMap<>();
+    private UART uart;
 
+    public void setUart(UART uart) {
+        this.uart = uart;
+    }
     public UI(Activity activity) {
         if (activity == null) {
             throw new IllegalArgumentException("activity == null");
@@ -157,8 +161,10 @@ public class UI {
     // ESP32 数据发送
     // =========================
 
-    public void send(String id) {
-        // 在这里实现自己的发送逻辑
+    public void send(String data) {
+        if (uart != null) {
+            uart.send(data);
+        }
     }
     // =========================
     // 绘制直线
@@ -298,7 +304,7 @@ public class UI {
 
         add(id, v, x, y, w, h);
 
-        v.setOnClickListener(view -> send(id));
+        v.setOnClickListener(view -> send("CLICK," + id + "\n"));
     }
 
     // =========================
